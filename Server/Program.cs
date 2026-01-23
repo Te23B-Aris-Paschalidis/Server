@@ -7,15 +7,23 @@ List<Elev> elever = [
 
 ];
 
-
+// 10.151.168.116
 app.MapGet("/", Hello);
 app.MapGet("/aris", Aris);
 app.MapGet("/elev", GimmeElev);
 app.MapGet("/elev/{n}", GimmeOneTeacher);
+app.MapPost("/elev/new", AddElev);
 
+app.Urls.Add("http://localhost5279");
+app.Urls.Add("http://*:5279");
 
 app.Run();
 
+IResult AddElev(Elev t)
+{
+    elever.Add(t);
+    return Results.Ok();
+}
 
 List<Elev> GimmeElev()
 {
